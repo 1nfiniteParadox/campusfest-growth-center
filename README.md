@@ -100,3 +100,7 @@ HTML/CSS/JavaScript + browser localStorage. `data.js` stores the prepared snapsh
 
 ## 8. Tools and ownership
 Original RISA brief/workbook; Python standard library for XML/ZIP/SQLite data preparation; ReportLab for strategy slides; HTML/CSS/JavaScript, Node.js and Playwright for tests. AI-assisted development and iteration; no paid APIs used. The implementation reuses the validated strategy and forecast from the earlier prototype, but replaces the backend with browser-only logic to keep scope and hosting simple. See `docs/TEST_RESULTS.md`. No claim of production readiness, live deployment or custom LLM training. Candidate should review and rehearse before submitting.
+
+
+### Hosted MVP update
+Campaign editing now includes channel, audience and distinct external-person funnel counts. Daily traffic and expenditure remain in the dated ledger (automatically selected when editing a campaign). Dashboard and analyst working totals preserve unattributed baseline residuals and recalculate from current campaign counts. Historical registration status and engagement snapshots are not rewritten by simulated edits. The analytical copilot now presents findings, metrics, next steps, limitations and data source; it remains deterministic, not an LLM.
