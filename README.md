@@ -104,3 +104,7 @@ Original RISA brief/workbook; Python standard library for XML/ZIP/SQLite data pr
 
 ### Hosted MVP update
 Campaign editing now includes channel, audience and distinct external-person funnel counts. Daily traffic and expenditure remain in the dated ledger (automatically selected when editing a campaign). Dashboard and analyst working totals preserve unattributed baseline residuals and recalculate from current campaign counts. Historical registration status and engagement snapshots are not rewritten by simulated edits. The analytical copilot now presents findings, metrics, next steps, limitations and data source; it remains deterministic, not an LLM.
+
+
+### Release 4.2
+The original Campaigns sheet includes `target_audience`, retained in the editor. Analyst task drafts are embedded in the conversation. Users can edit title, campaign, owner, deadline and KPI before confirming; the saved task reflects those edits. Rejection saves nothing. The resolved card remains in the current chat session; approved tasks persist in browser storage. Chat history itself is not persisted on refresh.
