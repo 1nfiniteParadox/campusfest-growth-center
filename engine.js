@@ -18,7 +18,7 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function dateValue(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v)))throw Error('Invalid date.');return v;}
 function saveTask(d){let x={id:d.id||uid(),title:textValue(d.title),campaign:textValue(d.campaign),owner:textValue(d.owner),due:dateValue(d.due),kpi:textValue(d.kpi),status:textValue(d.status||'Planned')};if(!WORK.campaigns.some(c=>c.name===x.campaign))throw Error('Unknown campaign');if(!['Planned','In progress','Done','Blocked'].includes(x.status))throw Error('Invalid task status');WORK.tasks=WORK.tasks.filter(t=>String(t.id)!==String(x.id));WORK.tasks.unshift(x);persist();return x.id;}
 function rawAsk(question){let q=question.toLowerCase(),s=summary(),t=s.totals,g=s.settings,cs=s.campaigns,rank=cs.filter(c=>c.spend>0&&c.attendees>0).sort((a,b)=>a.cpv-b.cpv),found=cs.find(c=>q.includes(c.name.toLowerCase())),selected=found||(/\b(it|its|that|same|this)\b/.test(q)?cs.find(c=>c.id===lastCampaign):null),answer,proposal=null,source='Current campaign aggregates and daily marketing';
- let n=x=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:2}),rs=x=>'₹'+n(x),rate=(a,b)=>b?n(100*a/b)+'%':'not available';
+ let n=x=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:2}),rs=x=>'₹'+n(x),rate=(a,b)=>b?(100*a/b).toFixed(2)+'%':'not available';
  if(found)lastCampaign=found.id;
  if(/weather|gender|income|age group|ticket price|causal impact|why.*cancel/.test(q)){answer='The available dataset does not establish that fact or causal relationship. Collect the missing variable or run a controlled experiment. I cannot infer it from marketing and attendance totals.';}
  else if(/create|assign|make a task|action item/.test(q)&&/task|experiment|action|assign/.test(q)){let c=selected||rank[0];if(!c)answer='No eligible campaign for a pilot.';else {lastCampaign=c.id;let due=new Date();due.setDate(due.getDate()+7);proposal={token:uid(),title:'Pilot and measure '+c.name,campaign:c.name,owner:c.owner,due:due.toISOString().slice(0,10),kpi:'Incremental verified visitors vs holdout; cost per incremental visitor',status:'Planned'};pending[proposal.token]=proposal;answer='Proposed a controlled pilot for '+c.name+'. Review the owner, due date and KPI. No task is saved until you confirm.';}}
@@ -37,7 +37,7 @@ function rawAsk(question){let q=question.toLowerCase(),s=summary(),t=s.totals,g=
 // Structured presentation is derived from current data, not canned numerical answers.
 function ask(question){
  const r=rawAsk(question),q=question.toLowerCase(),s=summary(),t=s.totals,g=s.settings;
- const n=x=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:2}),money=x=>x==null?'N/A':'₹'+n(x),pct=(a,b)=>b?n(100*a/b)+'%':'N/A';
+ const n=x=>Number(x).toLocaleString('en-IN',{maximumFractionDigits:2}),money=x=>x==null?'N/A':'₹'+n(x),pct=(a,b)=>b?(100*a/b).toFixed(2)+'%':'N/A';
  const rank=s.campaigns.filter(c=>c.spend>0&&c.attendees>0).sort((a,b)=>a.cpv-b.cpv);
  const source=r.evidence[0].summary;
  let title='Analysis',metrics=[],findings=r.answer,next='',caveat='';
