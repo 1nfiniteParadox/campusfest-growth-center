@@ -10,4 +10,9 @@ assert.equal(run("ask('What if budget is reduced by 20%?').structured.metrics[0]
 await run("api('campaign',{name:'Test Campus',owner:'Test owner',status:'Active',channel:'clubs',audience:'Students',identified:100,registrations:80,confirmed:70,matched:60,attendees:65})");
 assert.equal(run('summary().totals.registrations'),2880);assert.equal(run('summary().totals.attendees'),2115);assert.equal(run('summary().totals.direct'),130);
 await assert.rejects(run("api('campaign',{name:'Invalid',owner:'Test',status:'Active',identified:10,registrations:11})"));
+let draft=run("ask('Create a task for Student Referrals').proposal");let before=run('WORK.tasks.length');
+await assert.rejects(run(`api('confirm',{token:${JSON.stringify(draft.token)},edits:{title:''}})`));assert.equal(run('WORK.tasks.length'),before);
+let edited=await run(`api('confirm',{token:${JSON.stringify(draft.token)},edits:{title:'Pilot class representative invitations',owner:'Campus coordinator',due:'2026-12-07',kpi:'50 incremental verified visitors'}})`);
+assert.equal(edited.task.title,'Pilot class representative invitations');assert.equal(edited.task.owner,'Campus coordinator');assert.equal(edited.task.due,'2026-12-07');assert.equal(edited.task.kpi,'50 incremental verified visitors');assert.equal(run('WORK.tasks.length'),before+1);
+let rejected=run("ask('Create a task for Student Referrals').proposal");await run(`api('reject',{token:${JSON.stringify(rejected.token)}})`);await assert.rejects(run(`api('confirm',{token:${JSON.stringify(rejected.token)}})`));assert.equal(run('WORK.tasks.length'),before+1);
 console.log('PASS: source totals, three scenario forecasts, follow-up, unsupported question, edit and recalculation, budget overrun, capacity, zero budget, approval/rejection/replay, validation, persisted state.');})().catch(e=>{console.error(e);process.exit(1)});
