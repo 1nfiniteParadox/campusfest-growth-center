@@ -4,3 +4,5 @@
 .chat.structured{white-space:normal;background:white;border:1px solid var(--line);border-left:4px solid var(--teal)}.chat.structured h3{font-size:18px;color:var(--dark);margin:0 0 14px}.chat.structured h4{font-size:12px;text-transform:uppercase;letter-spacing:.45px;color:var(--teal);margin:16px 0 5px}.chat.structured td{white-space:normal}.chat.structured p{margin:5px 0 10px}.analyst-caveat{background:#f9f4e7;padding:10px 12px;border-radius:7px;margin:12px 0;font-size:12px}.analyst-caveat p{margin:4px 0!important}
 
 .task-draft{border:1px solid #cbdad6;border-radius:10px;background:#f6faf8;padding:15px;margin-top:16px}.task-draft .task-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.task-fields label:first-child,.task-fields label:last-child{grid-column:1/-1}.task-draft.draft-approved{border-color:#9bc9b8;background:#eff8f2}.task-draft.draft-rejected{border-color:#dbe5e2;background:#f5f6f6}.draft-error:empty{display:none}@media(max-width:600px){.task-draft .task-fields{grid-template-columns:1fr}}
+
+.audience-cell{white-space:normal;min-width:190px;max-width:280px;line-height:1.4}
